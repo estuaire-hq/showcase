@@ -85,3 +85,14 @@ lancement du site (ADR 0007), l'override était devenu un no-op.
   sans cible explicite — ne l'est pas.
 - Les ADR 0021, 0022, 0028 et 0029 mentionnent `/dispatch` comme **origine** du travail qu'elles
   décrivent. Ce sont des faits datés : on ne les réécrit pas.
+
+## Addendum (2026-11-29) — le dépôt suit le réglage par défaut de portless
+Le proxy en HTTP sur `:1355` (ADR 0013 §2) était un choix de poste, mais le dépôt l'écrivait encore
+en dur : URL de `wt list`, README, `CLAUDE.md`, `dev-setup.md`, origines CORS du Sanity *dev*. Un
+poste installé avec `portless service install` sans option (HTTPS sur 443) obtenait une mauvaise
+URL dans `wt list` et un Studio refusé par le CORS.
+
+Le dépôt suppose désormais le **réglage par défaut de portless** : `https://[<branche>.]estuaire.localhost`.
+Un autre réglage reste possible, `portless list` donne alors l'URL. L'URL de `wt list` prend le dernier
+segment de la branche, comme portless (`fix/foo` → `foo`). `dev-setup.md` documente aussi le
+déplacement de la clé git-crypt vers le git-dir commun quand l'`unlock` est lancé depuis un worktree lié.

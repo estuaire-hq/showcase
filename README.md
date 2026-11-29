@@ -23,15 +23,15 @@ git-crypt unlock /chemin/vers/estuaire.key
 # 3. Installer les dependances
 npm install
 
-# 4. Installer portless (proxy de dev) et son proxy local — une seule fois
+# 4. Installer portless (proxy de dev) et son proxy local, une seule fois
 npm i -g portless
-portless service install --port 1355 --no-tls
+portless service install   # HTTPS sur 443, demande sudo
 
 # 5. Lancer le serveur de developpement
 npm run dev
 ```
 
-Le serveur démarre sur **`http://estuaire.localhost:1355`** (via portless). Le Studio Sanity est à `http://estuaire.localhost:1355/studio`. Pour revenir au classique `localhost:3000` (ou si portless n'est pas installé) : `PORTLESS=0 npm run dev`.
+Le serveur démarre sur **`https://estuaire.localhost`** (via portless, réglage par défaut). Le Studio Sanity est à `https://estuaire.localhost/studio`. Avec un proxy portless réglé autrement, `portless list` donne l'URL. Pour revenir au classique `localhost:3000` (ou si portless n'est pas installé) : `PORTLESS=0 npm run dev`.
 
 ## Scripts disponibles
 

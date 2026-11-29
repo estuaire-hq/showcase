@@ -4,10 +4,11 @@
 # ~/.config/worktrunk/config.toml. Docs: https://worktrunk.dev/config/
 
 [list]
-# Each worktree's dev URL via portless (the branch becomes a subdomain).
-# The main checkout is served WITHOUT a prefix (http://estuaire.localhost:1355);
-# `wt list` will render a "main." prefix on that one row — harmless.
-url = "http://{{ branch }}.estuaire.localhost:1355"
+# Each worktree's dev URL via portless, assuming its default proxy (HTTPS on 443). portless
+# names the subdomain after the last segment of the branch (fix/foo -> foo). The main
+# checkout is served WITHOUT a prefix (https://estuaire.localhost); `wt list` will render a
+# "main." prefix on that one row, harmless. Another proxy setup: `portless list` has the URL.
+url = "https://{{ (branch | split('/')) | last }}.estuaire.localhost"
 
 # On worktree creation (sequential pipeline): clean install, THEN start the dev server,
 # tethered so it is killed automatically on `wt remove` (no pre-remove hook needed).

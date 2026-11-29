@@ -16,7 +16,7 @@ Site vitrine Next.js + Sanity pour Mosaique Production / marque Estuaire, deploy
 ## Commands
 
 ```bash
-npm run dev       # Dev server via portless → http://estuaire.localhost:1355 (PORTLESS=0 → :3000)
+npm run dev       # Dev server via portless → https://estuaire.localhost (PORTLESS=0 → :3000)
 npm run build     # Production build
 npm run lint      # Biome check (lint + format)
 ```

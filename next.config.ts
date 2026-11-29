@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
 			},
 		];
 	},
-	// Per-worktree dev origins served by portless (http://[<branch>.]estuaire.localhost:1355).
+	// Per-worktree dev origins served by portless (https://[<branch>.]estuaire.localhost).
 	// Lets Next's dev server accept their cross-origin HMR/asset requests. See ADR 0013.
 	allowedDevOrigins: ["estuaire.localhost", "*.estuaire.localhost"],
 	images: {

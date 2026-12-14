@@ -30,15 +30,18 @@ dans un clone classique, les deux chemins sont identiques.
 ## 2. portless (prérequis de `npm run dev`)
 
 `npm run dev` est câblé sur `portless run next dev` : le serveur est servi par le proxy local sous
-un nom stable, `https://estuaire.localhost`, plutôt que sur un port. Sans portless installé, la
+un nom stable, `https://estuaire.localhost:8443`, plutôt que sur un port par serveur. Sans portless installé, la
 commande échoue — sortie de secours `PORTLESS=0 npm run dev` (classique `localhost:3000`).
 
 ```bash
 npm i -g portless
-portless service install   # réglage par défaut : HTTPS sur 443, démon global, demande sudo
+portless service install --port 8443   # HTTPS sur 8443, démon global
+loginctl enable-linger                  # Linux : démarre le service au boot, pas seulement à la connexion
 ```
 
-Le dépôt suppose ce réglage par défaut (URL de `wt list`, CORS ci-dessous). Un proxy réglé
+Le dépôt suppose ce réglage (URL de `wt list`, CORS ci-dessous). Le réglage par défaut de portless,
+HTTPS sur 443, n'est plus accessible sous Linux quand Node vit dans le home (fnm, nvm) : portless y
+installe un service utilisateur, qui ne peut pas ouvrir un port inférieur à 1024 (ADR 0031). Un proxy réglé
 autrement marche aussi : `portless list` donne alors l'URL, et ses origines sont à déclarer au CORS.
 
 ## 3. CORS du projet Sanity *dev*
@@ -48,8 +51,8 @@ CORS du projet Sanity **dev** (credentials requis). Via l'UI manage.sanity.io (p
 CORS origins), ou en CLI après `npx sanity login` :
 
 ```bash
-node --env-file=.env.development ./node_modules/.bin/sanity cors add https://estuaire.localhost --credentials
-node --env-file=.env.development ./node_modules/.bin/sanity cors add 'https://*.estuaire.localhost' --credentials
+node --env-file=.env.development ./node_modules/.bin/sanity cors add https://estuaire.localhost:8443 --credentials
+node --env-file=.env.development ./node_modules/.bin/sanity cors add 'https://*.estuaire.localhost:8443' --credentials
 ```
 
 (le wildcard demande une confirmation interactive → répondre oui ; `allowedDevOrigins` dans
@@ -63,5 +66,5 @@ node --env-file=.env.development ./node_modules/.bin/sanity cors add 'https://*.
   fiable). `portless run --force next dev` peut laisser la route **non enregistrée** : le serveur
   répond alors sur son `localhost:<port>` brut pendant que le nom 404e. Post-mortem 0011.
 - **Sous-domaine d'un worktree** : portless le tire du dernier segment de la branche
-  (`fix/foo` → `https://foo.estuaire.localhost`).
+  (`fix/foo` → `https://foo.estuaire.localhost:8443`).
 - **Nettoyage** : `portless prune` tue les serveurs orphelins laissés par des sessions plantées.

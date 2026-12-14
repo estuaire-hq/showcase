@@ -175,7 +175,7 @@ Given that feature description, do this:
 
 8. **Move this session into the feature's worktree.** The script created a dedicated git **worktree** (`WORKTREE_PATH` from the JSON), with its portless dev server starting in the background. Planning and implementation must run **inside it** — call `EnterWorktree` with `path: <WORKTREE_PATH>` (the absolute path from the JSON). The worktrunk Claude plugin routes worktree lifecycle through `wt`, and the session's working directory becomes the worktree: `CLAUDE.md`, skills and hooks reload from there.
 
-   Once inside, continue the flow in THIS session: `/speckit.plan` → `/speckit.tasks` → `/speckit.implement`. Dev URL: `http://<BRANCH_NAME>.estuaire.localhost:1355` (`PORTLESS=0 npm run dev` for `localhost:3000`).
+   Once inside, continue the flow in THIS session: `/speckit.plan` → `/speckit.tasks` → `/speckit.implement`. Dev URL: `https://<BRANCH_NAME>.estuaire.localhost:8443` (`PORTLESS=0 npm run dev` for `localhost:3000`).
 
    If `EnterWorktree` refuses (a session can only jump once, and not while already inside a worktree), do NOT plan or implement here: tell the user to continue with `wt switch <BRANCH_NAME> -x claude`, which opens a fresh session rooted in the worktree.
 

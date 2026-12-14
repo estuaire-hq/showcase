@@ -16,7 +16,7 @@ Site vitrine Next.js + Sanity pour Mosaique Production / marque Estuaire, deploy
 ## Commands
 
 ```bash
-npm run dev       # Dev server via portless → https://estuaire.localhost (PORTLESS=0 → :3000)
+npm run dev       # Dev server via portless → https://estuaire.localhost:8443 (PORTLESS=0 → :3000)
 npm run build     # Production build
 npm run lint      # Biome check (lint + format)
 ```
@@ -340,3 +340,13 @@ pages live under `(site)` and consume `@/design-system`. (Figma reference assets
 under `public/` — they are versioned in `.design/figma-cache/assets/`, named by node id and linked
 per target in `index.json.image`; `read` surfaces `# render: …`. `.design/` is dev-only, never
 served. See ADR 0010.)
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

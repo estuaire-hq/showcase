@@ -25,13 +25,13 @@ npm install
 
 # 4. Installer portless (proxy de dev) et son proxy local, une seule fois
 npm i -g portless
-portless service install   # HTTPS sur 443, demande sudo
+portless service install --port 8443   # HTTPS sur 8443
 
 # 5. Lancer le serveur de developpement
 npm run dev
 ```
 
-Le serveur démarre sur **`https://estuaire.localhost`** (via portless, réglage par défaut). Le Studio Sanity est à `https://estuaire.localhost/studio`. Avec un proxy portless réglé autrement, `portless list` donne l'URL. Pour revenir au classique `localhost:3000` (ou si portless n'est pas installé) : `PORTLESS=0 npm run dev`.
+Le serveur démarre sur **`https://estuaire.localhost:8443`** (via portless, réglage décrit dans [`docs/dev-setup.md`](docs/dev-setup.md)). Le Studio Sanity est à `https://estuaire.localhost:8443/studio`. Avec un proxy portless réglé autrement, `portless list` donne l'URL. Pour revenir au classique `localhost:3000` (ou si portless n'est pas installé) : `PORTLESS=0 npm run dev`.
 
 ## Scripts disponibles
 

@@ -96,3 +96,14 @@ Le dépôt suppose désormais le **réglage par défaut de portless** : `https:/
 Un autre réglage reste possible, `portless list` donne alors l'URL. L'URL de `wt list` prend le dernier
 segment de la branche, comme portless (`fix/foo` → `foo`). `dev-setup.md` documente aussi le
 déplacement de la clé git-crypt vers le git-dir commun quand l'`unlock` est lancé depuis un worktree lié.
+
+## Addendum (2026-12-14) : le proxy passe sur 8443
+Depuis portless 0.19, sous Linux, `portless service install` crée un service systemd **utilisateur**
+dès que Node vit dans le home (fnm, nvm, volta, mise). Un service utilisateur ne peut pas ouvrir un
+port inférieur à 1024 sans abaisser `net.ipv4.ip_unprivileged_port_start`, réglage système de tout
+le poste : le réglage par défaut (443) n'y est plus accessible tel quel.
+
+Le dépôt suppose désormais `portless service install --port 8443` :
+`https://[<branche>.]estuaire.localhost:8443`. Les origines `:8443` ont été ajoutées au CORS du
+Sanity *dev*. Les origines sans port y restent, pour un poste resté sur 443. `allowedDevOrigins`
+ne change pas : Next compare des noms d'hôte, sans le port.
